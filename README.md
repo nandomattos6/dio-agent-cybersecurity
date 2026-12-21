@@ -28,8 +28,7 @@ A tabela abaixo detalha o papel de cada arquivo criado ou alterado nesta especia
 | [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Criado | Base de conhecimento técnico cobrindo Vulnerabilidade vs. Ameaça vs. Risco, Tríade CIA, matriz de classificação de risco, princípios de defesa, OWASP Top 10 e MITRE ATT&CK. |
 | [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | Criado | Skill com o fluxo obrigatório de análise de vulnerabilidades e o **Formato de Saída Padronizado (Relatório de Avaliação de Risco)**. |
 | [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | Criado | Documentação voltada para humanos explicando o propósito da skill, gatilhos de uso, exemplos de prompts e estrutura do relatório. |
-| [`app.py`](app.py) | Criado | Laboratório prático em Python + SQLite usado para demonstrar uma falha de SQL Injection (`CWE-89` / `T1190`) e validar sua mitigação com consultas parametrizadas. |
-
+| [`app.py`](app.py) | Criado | Laboratório prático em Python + SQLite utilizado para demonstrar uma falha de SQL Injection (CWE-89) e validar sua mitigação com consultas parametrizadas. A técnica MITRE ATT&CK T1190 é aplicável quando a exploração envolve uma aplicação exposta publicamente para obtenção de acesso inicial. |
 ---
 
 ## 3. Melhoria Implementada: Diagnóstico Padronizado Baseado em Risco e Tríade CIA
@@ -53,10 +52,11 @@ O projeto segue o padrão aberto `AGENTS.md` e pode ser executado no **Google An
 
 1. Clone ou baixe este repositório:
    ```bash
-   git clone <URL_DO_SEU_REPOSITORIO>
+   git clone https://github.com/nandomattos6/dio-agent-cybersecurity.git
+   cd dio-agent-cybersecurity
    ```
 2. Abra a pasta raiz do projeto (onde está o arquivo [`AGENTS.md`](AGENTS.md)) no seu harness.
-3. O harness carregará automaticamente a persona, a base de conhecimento e as skills.
+3. O agente seguirá as instruções do AGENTS.md, consultando a persona, a base de conhecimento e as skills conforme a necessidade.
 
 ### Testando o laboratório local (`app.py`)
 
@@ -73,6 +73,12 @@ Login normal (válido): True
 Login normal (inválido): False
 Exploração (SQLi): False
 ```
+> **Aviso de segurança:** O arquivo `app.py` possui finalidade
+> exclusivamente educacional, utiliza dados fictícios e um banco
+> SQLite em memória. Não representa um sistema de autenticação
+> preparado para produção. Em ambientes reais, devem ser adotados
+> mecanismos seguros de armazenamento de senhas e controles
+> adicionais de autenticação.
 
 ### Exemplos de prompts para testar a skill
 
